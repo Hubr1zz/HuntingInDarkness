@@ -26,12 +26,12 @@ window.I18N_STRINGS.zh = {
   "cover.cue": "翻开<span aria-hidden=\"true\">↓</span>",
 
   "hero.kicker": "- A Dark Fantasy Campaign Game -",
-  "hero.title": "在没有解释的世界里<br>狩猎、死去、再站起来",
+  "hero.title": "在残酷又危险的世界里<br>杀死它们，或是被它们杀死",
   "hero.toneLabel": "游戏调性",
   "hero.tone.1": "压抑",
   "hero.tone.2": "原始",
   "hero.tone.3": "美",
-  "hero.lede": "带领一座营地的幸存者，用卡牌与骰子对抗远古的怪物。<br>坚定的意志让人强大；恐惧会成为身体上的弱点。",
+  "hero.lede": "一款以卡牌与骰子进行的黑暗奇幻战役游戏：狩猎神祇般的怪物，频繁失去猎人，并将他们的恐惧与缺陷化为力量。<br>在营地中建造、打造装备，探索六边形地块拼成的大地追踪猎物，再于战术网格上狩猎远古怪物。",
   "hero.cta.follow": "关注开发",
   "hero.cta.partner": "合作洽谈",
 

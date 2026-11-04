@@ -26,12 +26,12 @@ window.I18N_STRINGS.en = {
   "cover.cue": "Open<span aria-hidden=\"true\">↓</span>",
 
   "hero.kicker": "- A Dark Fantasy Campaign Game -",
-  "hero.title": "In a world that offers no answers —<br>hunt, die, and rise again",
+  "hero.title": "In a cruel and dangerous world —<br>kill them, or be killed by them",
   "hero.toneLabel": "Tone",
   "hero.tone.1": "Oppressive",
   "hero.tone.2": "Primal",
   "hero.tone.3": "Beautiful",
-  "hero.lede": "Lead the survivors of a settlement against ancient monsters, with cards and dice.<br>A steadfast will makes you strong; fear becomes a weakness of the flesh.",
+  "hero.lede": "A dark-fantasy campaign game of cards and dice where you hunt god-like monsters, lose hunters often, and turn their fears and flaws into strength.<br>Build and craft at home, explore a land of hex tiles to track down your prey, then hunt ancient monsters on a tactical grid.",
   "hero.cta.follow": "Follow Development",
   "hero.cta.partner": "Partner With Us",
 

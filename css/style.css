@@ -357,7 +357,7 @@ html:not([lang="en"]) .lang-toggle [data-lang="zh"], html[lang="en"] .lang-toggl
 }
 .hero__tone { list-style: none; display: flex; gap: 1.2rem; margin: 0 0 1.2rem; padding: 0; font-family: var(--f-cn-serif); font-weight: 700; letter-spacing: .5em; color: rgba(233, 226, 211, .9); }
 .hero__tone li + li::before { content: "·"; margin-right: 1.2rem; color: var(--ember); }
-.hero__lede { color: rgba(233, 226, 211, .82); }
+.hero__lede { max-width: 32rem; color: rgba(233, 226, 211, .82); }
 .hero__cta { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
 
 /* ---------- 电影段：固定画面 + 遮幅开合 ---------- */
