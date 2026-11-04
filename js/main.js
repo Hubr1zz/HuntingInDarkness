@@ -184,6 +184,8 @@
   const films = [...document.querySelectorAll(".film")];
   let ticking = false;
   const clamp01 = (value) => Math.min(Math.max(value, 0), 1);
+  // value 从 from 走到 to 时由 0 升到 1（from 可大于 to）
+  const ramp = (value, from, to) => clamp01((value - from) / (to - from));
   const updateFilms = () => {
     ticking = false;
     const viewport = window.innerHeight;
@@ -192,15 +194,17 @@
       const rect = rects[i];
       if (rect.bottom < 0 || rect.top > viewport)
         return;
-      // 黑屏滑入时文字淡入；黑屏贴顶后遮幅拉开，文字随之淡出，标题同步淡入
-      const travel = rect.height - viewport;
-      const textIn = clamp01((viewport * 0.75 - rect.top) / (viewport * 0.55));
-      const open = clamp01((-viewport * 0.05 - rect.top) / (travel * 0.85));
-      // 下一段文字从出现处（视口 75%）移向屏幕中心时，本段标题随之淡出
+      // 文字随黑屏滑入，从刚露出（段顶在视口 50%）时的全透明淡入，贴顶前完全显示
+      const textIn = ramp(rect.top, viewport * 0.5, viewport * 0.1);
+      // 贴顶后的进度：先停留，再淡出文字；文字淡到约 1/4 时遮幅才拉开，避免字压在画面上
+      const progress = -rect.top / (rect.height - viewport);
+      const textOut = ramp(progress, 0.2, 0.5);
+      const open = ramp(progress, 0.43, 0.95);
+      // 下一段黑屏升到视口 75% 后，本段片名随之淡出
       const next = rects[i + 1];
       const captionOut = next ? clamp01(next.top / (viewport * 0.75)) : 1;
       film.style.setProperty("--p", open.toFixed(3));
-      film.style.setProperty("--t", (textIn * clamp01(1 - open * 2)).toFixed(3));
+      film.style.setProperty("--t", (textIn * (1 - textOut)).toFixed(3));
       film.style.setProperty("--c", (clamp01(open * 2) * captionOut).toFixed(3));
     });
   };

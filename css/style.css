@@ -361,7 +361,7 @@ html:not([lang="en"]) .lang-toggle [data-lang="zh"], html[lang="en"] .lang-toggl
 .hero__cta { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
 
 /* ---------- 电影段：固定画面 + 遮幅开合 ---------- */
-.film { position: relative; height: 135svh; background: #000; }
+.film { position: relative; height: 170svh; background: #000; }
 .film__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .film__stage .slot img { transform: scale(calc(1.08 - var(--p, 0) * .08)); }
 .film__bar {
@@ -375,7 +375,7 @@ html:not([lang="en"]) .lang-toggle [data-lang="zh"], html[lang="en"] .lang-toggl
 }
 .film__bar--top { top: 0; transform-origin: top; transform: scaleY(calc(1 - var(--p, 0) * .76)); }
 .film__bar--bottom { bottom: 0; transform-origin: bottom; transform: scaleY(calc(1 - var(--p, 0) * .76)); }
-/* 黑屏上的序章单句：先出字，遮幅拉开时淡出 */
+/* 黑屏上的序章单句：先出字，淡出后遮幅才拉开 */
 .film__line {
   position: absolute;
   inset: 0;
