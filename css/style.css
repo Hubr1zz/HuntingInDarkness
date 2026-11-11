@@ -1160,7 +1160,8 @@ body.in-chapters .running { opacity: 0; }
 .colophon a:hover { color: var(--bone); }
 
 @media (max-width: 900px) {
-  .tabs { grid-template-columns: 1fr; padding: 0 4rem 0 0; }
+  /* 右侧让出语言切换按钮：按钮右偏移 gutter - .6rem，自身宽约 4.9rem */
+  .tabs { grid-template-columns: 1fr; padding: 0 calc(var(--gutter) + 4.5rem) 0 0; }
   .tabs__book, .tabs__page { display: none; }
   .tabs__list { justify-content: space-around; gap: 0; }
   .tabs__tab { letter-spacing: .1em; font-size: .92rem; }
@@ -1233,6 +1234,14 @@ html[lang="en"] .hero__tone, html[lang="en"] .credo__words { letter-spacing: .2e
 html[lang="en"] .contents__meta strong { letter-spacing: .08em; padding-left: 0; }
 html[lang="en"] .bestiary__name { letter-spacing: .06em; }
 html[lang="en"] .tabs__tab { letter-spacing: .08em; }
+/* 手机宽度下英文页签排不下：去掉章节序号并收紧字距，避免伸到语言切换按钮下面 */
+@media (max-width: 480px) {
+  html[lang="en"] .tabs__num { display: none; }
+  html[lang="en"] .tabs__tab { letter-spacing: .03em; }
+}
+@media (max-width: 340px) {
+  html[lang="en"] .tabs__tab { font-size: .82rem; }
+}
 html[lang="en"] .film__line { letter-spacing: .02em; }
 html[lang="en"] .film__caption, html[lang="en"] .still__caption { letter-spacing: .12em; }
 html[lang="en"] .skip, html[lang="en"] .next-chapter__label { letter-spacing: .15em; }

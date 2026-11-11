@@ -7,10 +7,12 @@
     return;
   }
   const { t } = I18n;
-  const ASSET_EXTENSIONS = ["webp", "png", "jpg"];
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!window.ASSET_MANIFEST)
+    console.error("[main] window.ASSET_MANIFEST is missing; load js/assets.js before js/main.js (numbered assets will stay as placeholders)");
+  const assetManifest = window.ASSET_MANIFEST || {};
 
-  // ---------- 图片槽：assets/<ID>.<ext> 存在则替换占位，否则显示画面说明 ----------
+  // ---------- 图片槽：素材清单 js/assets.js 里有该编号则替换占位，否则显示画面说明 ----------
   const loadFirst = (candidates) => new Promise((resolve) => {
     const tryNext = (index) => {
       if (index >= candidates.length)
@@ -43,8 +45,7 @@
     if (ratio)
       slot.style.setProperty("--r", ratio.replace("/", " / "));
     buildPlaceholder(slot);
-    const primary = src ? [src] : ASSET_EXTENSIONS.map((ext) => `assets/${asset}.${ext}`);
-    const found = await loadFirst(fallback ? [...primary, fallback] : primary);
+    const found = await loadFirst([src || assetManifest[asset], fallback].filter(Boolean));
     if (!found)
       return;
     const altKey = found.src === fallback && fallbackAltKey ? fallbackAltKey : labelKey;
@@ -59,7 +60,7 @@
 
   // 扉页底纹 T-01：存在则平铺
   document.querySelectorAll("[data-pattern]").forEach(async (el) => {
-    const found = await loadFirst(ASSET_EXTENSIONS.map((ext) => `assets/${el.dataset.pattern}.${ext}`));
+    const found = await loadFirst([assetManifest[el.dataset.pattern]].filter(Boolean));
     if (!found)
       return;
     el.style.backgroundImage = `url("${found.src}")`;
