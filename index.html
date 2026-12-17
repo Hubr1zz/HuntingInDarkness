@@ -61,8 +61,7 @@
     <ul class="hero__tone" data-i18n-attr="aria-label:hero.toneLabel"><li data-i18n="hero.tone.1"></li><li data-i18n="hero.tone.2"></li><li data-i18n="hero.tone.3"></li></ul>
     <p class="hero__lede" data-i18n="hero.lede"></p>
     <div class="hero__cta">
-      <a class="btn btn--light" href="#/contact" data-i18n="hero.cta.follow"></a>
-      <a class="btn btn--ghost" href="#/contact" data-i18n="hero.cta.partner"></a>
+      <a class="btn btn--light" href="#/contact" data-i18n="hero.cta.contact"></a>
     </div>
   </div>
 </section>
@@ -765,6 +764,38 @@
   </div>
 </section>
 
+<!-- 概念草图：缩略图网格，点击放大；按钮的 aria-label 由 main.js 按编号写入 -->
+<section class="sketches page" data-chapter-key="chapter.art">
+  <div class="title-block" data-reveal>
+    <p class="kicker" data-i18n="ch3.sketches.kicker"></p>
+    <h3 class="title-en" data-i18n="ch3.sketches.titleEn"></h3>
+    <p class="title-cn" data-i18n="ch3.sketches.titleCn"></p>
+  </div>
+  <ul class="sketches__grid" id="sketchGrid" data-i18n-dynamic>
+    <li><button type="button" class="sketches__item" data-full="assets/concepts/01.webp"><img src="assets/concepts/01-sm.webp" alt="" width="720" height="960" loading="lazy"></button></li>
+    <li><button type="button" class="sketches__item" data-full="assets/concepts/02.webp"><img src="assets/concepts/02-sm.webp" alt="" width="720" height="960" loading="lazy"></button></li>
+    <li><button type="button" class="sketches__item" data-full="assets/concepts/03.webp"><img src="assets/concepts/03-sm.webp" alt="" width="720" height="960" loading="lazy"></button></li>
+    <li><button type="button" class="sketches__item" data-full="assets/concepts/04.webp"><img src="assets/concepts/04-sm.webp" alt="" width="720" height="960" loading="lazy"></button></li>
+    <li><button type="button" class="sketches__item" data-full="assets/concepts/05.webp"><img src="assets/concepts/05-sm.webp" alt="" width="720" height="960" loading="lazy"></button></li>
+    <li><button type="button" class="sketches__item" data-full="assets/concepts/06.webp"><img src="assets/concepts/06-sm.webp" alt="" width="720" height="960" loading="lazy"></button></li>
+    <li><button type="button" class="sketches__item" data-full="assets/concepts/07.webp"><img src="assets/concepts/07-sm.webp" alt="" width="720" height="960" loading="lazy"></button></li>
+    <li><button type="button" class="sketches__item" data-full="assets/concepts/08.webp"><img src="assets/concepts/08-sm.webp" alt="" width="720" height="960" loading="lazy"></button></li>
+    <li><button type="button" class="sketches__item" data-full="assets/concepts/09.webp"><img src="assets/concepts/09-sm.webp" alt="" width="720" height="960" loading="lazy"></button></li>
+    <li><button type="button" class="sketches__item" data-full="assets/concepts/10.webp"><img src="assets/concepts/10-sm.webp" alt="" width="720" height="960" loading="lazy"></button></li>
+    <li><button type="button" class="sketches__item" data-full="assets/concepts/11.webp"><img src="assets/concepts/11-sm.webp" alt="" width="720" height="960" loading="lazy"></button></li>
+  </ul>
+  <p class="fineprint sketches__note" data-i18n="ch3.sketches.fineprint"></p>
+  <dialog class="lightbox" id="lightbox" data-i18n-attr="aria-label:ch3.sketches.viewer">
+    <button type="button" class="gallery__btn lightbox__close" data-lightbox-close data-i18n-attr="aria-label:ch3.sketches.close" data-i18n="ui.close"></button>
+    <img class="lightbox__img" id="lightboxImg" alt="" data-i18n-dynamic>
+    <div class="gallery__controls">
+      <button type="button" class="gallery__btn" data-lightbox-dir="-1" data-i18n-attr="aria-label:ch3.sketches.prev" data-i18n="ui.arrowPrev"></button>
+      <span class="gallery__count" id="lightboxCount" data-i18n-dynamic>01 / 11</span>
+      <button type="button" class="gallery__btn" data-lightbox-dir="1" data-i18n-attr="aria-label:ch3.sketches.next" data-i18n="ui.arrowNext"></button>
+    </div>
+  </dialog>
+</section>
+
 <!-- 尾声：一屏横向画廊（无字） -->
 <section class="gallery" data-chapter-key="chapter.epilogue">
   <div class="gallery__track" id="galleryTrack" tabindex="0" data-i18n-attr="aria-label:ch3.gallery.label">
@@ -790,8 +821,8 @@
   <section class="credits" data-chapter-key="chapter.contact">
     <p class="credits__title" data-i18n="ui.book"></p>
     <dl class="credits__list" data-reveal>
-      <dt data-i18n="credits.producer.label"></dt><dd data-i18n="credits.producer.value"></dd>
       <dt data-i18n="credits.concept.label"></dt><dd data-i18n="credits.concept.value"></dd>
+      <dt data-i18n="credits.sketches.label"></dt><dd data-i18n="credits.sketches.value"></dd>
     </dl>
   </section>
 
@@ -810,7 +841,7 @@
       <tr><th data-i18n="contact.site.label"></th><td><a href="https://hubr1zz.github.io/Portfolio/" target="_blank" rel="noopener" data-i18n="contact.site.value"></a></td></tr>
     </table>
     <div class="contact__cta">
-      <a class="btn btn--ink" href="mailto:leonzhouziang@gmail.com" data-i18n="contact.cta.partner"></a>
+      <a class="btn btn--ink" href="mailto:leonzhouziang@gmail.com" data-i18n="contact.cta.contact"></a>
       <a class="btn btn--outline" href="#/gameplay" data-i18n="contact.cta.start"></a>
     </div>
     <p class="fineprint" data-i18n="contact.fineprint"></p>
@@ -820,7 +851,7 @@
 
 <footer class="colophon">
   <span data-i18n="ui.book"></span>
-  <a href="#/contact" data-i18n="footer.partner"></a>
+  <a href="#/contact" data-i18n="footer.contact"></a>
   <a href="#hero" data-i18n="footer.top"></a>
 </footer>
 
