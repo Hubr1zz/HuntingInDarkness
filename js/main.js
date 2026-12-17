@@ -247,6 +247,50 @@
 
   setupCarousel(document.getElementById("galleryTrack"), document.getElementById("galleryCount"), [...document.querySelectorAll(".gallery .gallery__btn")]);
 
+  // ---------- 概念草图：缩略图网格 + 放大查看 ----------
+  const sketchItems = [...document.querySelectorAll("#sketchGrid .sketches__item")];
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCount = document.getElementById("lightboxCount");
+  const sketchTotal = pad2(sketchItems.length);
+  let sketchIndex = 0;
+
+  const sketchAlt = (index) => t("ch3.sketches.alt", { n: pad2(index + 1) });
+  const renderSketchLabels = () => {
+    sketchItems.forEach((item, index) => item.setAttribute("aria-label", t("ch3.sketches.open", { n: pad2(index + 1) })));
+    lightboxImg.alt = sketchAlt(sketchIndex);
+  };
+
+  const showSketch = (index) => {
+    sketchIndex = (index + sketchItems.length) % sketchItems.length;
+    lightboxImg.src = sketchItems[sketchIndex].dataset.full;
+    lightboxImg.alt = sketchAlt(sketchIndex);
+    lightboxCount.textContent = `${pad2(sketchIndex + 1)} / ${sketchTotal}`;
+  };
+
+  sketchItems.forEach((item, index) => item.addEventListener("click", () => {
+    showSketch(index);
+    lightbox.showModal();
+  }));
+  lightbox.querySelectorAll("[data-lightbox-dir]").forEach((button) => {
+    button.addEventListener("click", () => showSketch(sketchIndex + Number(button.dataset.lightboxDir)));
+  });
+  lightbox.querySelector("[data-lightbox-close]").addEventListener("click", () => lightbox.close());
+  // 点在图片与按钮以外的空白处关闭
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox)
+      lightbox.close();
+  });
+  lightbox.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft")
+      showSketch(sketchIndex - 1);
+    if (event.key === "ArrowRight")
+      showSketch(sketchIndex + 1);
+  });
+  // 关闭后焦点回到当前这张缩略图
+  lightbox.addEventListener("close", () => sketchItems[sketchIndex].focus());
+  renderSketchLabels();
+
   // 机制画廊：玩法的核心机制与内核的体验支柱各一组
   document.querySelectorAll(".rules").forEach((section) => {
     const rulesIndex = [...section.querySelectorAll(".rules__index button")];
@@ -739,6 +783,7 @@
 
   I18n.onChange(() => {
     refreshSlotLabels();
+    renderSketchLabels();
     renderRunning();
     renderFlipCards();
     flipLog.textContent = t("demo.flip.log.intro");
